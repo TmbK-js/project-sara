@@ -1,0 +1,2 @@
+# El catálogo oficial se versiona byte por byte (latin-1, CRLF): sin conversión de fin de línea
+data/raw/CPdescarga.txt -text
