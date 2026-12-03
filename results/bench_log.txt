@@ -1,0 +1,58 @@
+loaded 144,581 rows (rows_read=145908, loaded=144581, bad_cp=0, padded_cp=1309, missing_fields=0, duplicates=1327, malformed=0)
+
+=== n = 1,000 ===
+  build: {'hash': 0.006, 'avl': 0.005, 'trie': 0.017, 'aggregates': 0.01, 'graph': 0.033, 'bst_shuffled': 0.002}
+  exact         brute     0.036 ms   index   0.0012 ms   x30
+  range         brute     0.041 ms   index   0.0057 ms   x7
+  autocomplete  brute     1.234 ms   index   0.0384 ms   x32
+  fuzzy_d2      brute    16.287 ms   index   2.2161 ms   x7
+  topk_cp       brute    14.824 ms   index   0.4209 ms   x35
+  sort: {'merge': 0.004, 'heap': 0.005, 'insertion': 0.027, 'stdlib_sorted': 0.003}
+
+=== n = 10,000 ===
+  build: {'hash': 0.049, 'avl': 0.055, 'trie': 0.131, 'aggregates': 0.061, 'graph': 0.158, 'bst_shuffled': 0.021}
+  exact         brute     0.999 ms   index   0.0014 ms   x699
+  range         brute     0.997 ms   index   0.0267 ms   x37
+  autocomplete  brute    15.622 ms   index   0.0570 ms   x274
+  fuzzy_d2      brute   117.439 ms   index   4.0245 ms   x29
+  topk_cp       brute   111.625 ms   index   3.8337 ms   x29
+  sort: {'merge': 0.054, 'heap': 0.06, 'insertion': 3.917, 'stdlib_sorted': 0.028}
+
+=== n = 50,000 ===
+  build: {'hash': 0.217, 'avl': 0.226, 'trie': 0.674, 'aggregates': 0.358, 'graph': 0.577, 'bst_shuffled': 0.428}
+  exact         brute     4.198 ms   index   0.0024 ms   x1,717
+  range         brute     2.692 ms   index   0.0778 ms   x35
+  autocomplete  brute    62.394 ms   index   0.0586 ms   x1,065
+  fuzzy_d2      brute   381.280 ms   index   6.9583 ms   x55
+  topk_cp       brute   413.986 ms   index  10.5616 ms   x39
+  sort: {'merge': 0.252, 'heap': 0.307, 'stdlib_sorted': 0.117}
+
+=== n = 144,581 ===
+  build: {'hash': 0.302, 'avl': 0.707, 'trie': 2.63, 'aggregates': 0.805, 'graph': 1.386, 'bst_shuffled': 0.338}
+  exact         brute     5.933 ms   index   0.0016 ms   x3,797
+  range         brute     7.255 ms   index   0.1834 ms   x40
+  autocomplete  brute   185.335 ms   index   0.1041 ms   x1,781
+  fuzzy_d2      brute  1056.657 ms   index  15.3453 ms   x69
+  topk_cp       brute  1311.085 ms   index  18.1809 ms   x72
+  sort: {'merge': 0.851, 'heap': 1.094, 'stdlib_sorted': 0.332}
+
+=== BST vs AVL on sorted input ===
+  n=  500  BST h=  500 build 0.005s  |  AVL h=  9 build 0.002s
+  n= 1000  BST h= 1000 build 0.019s  |  AVL h= 10 build 0.004s
+  n= 2000  BST h= 2000 build 0.076s  |  AVL h= 11 build 0.012s
+  n= 4000  BST h= 4000 build 0.290s  |  AVL h= 12 build 0.016s
+  n= 8000  BST h= 8000 build 1.182s  |  AVL h= 13 build 0.051s
+  full catalog in file order: {'BST': {'build_s': 8.647763123999994, 'height': 2657}, 'AVLTree': {'build_s': 0.5737630270000409, 'height': 17}}
+
+=== LRU cache ===
+  cap=   16 hit-rate  35.7%  time 2.31s (no cache 3.07s)
+  cap=   64 hit-rate  57.8%  time 1.33s (no cache 3.07s)
+  cap=  256 hit-rate  76.6%  time 0.69s (no cache 3.07s)
+  cap= 1024 hit-rate  90.5%  time 0.32s (no cache 3.07s)
+  cap= 4096 hit-rate  92.2%  time 0.28s (no cache 3.07s)
+
+=== Disk index ===
+  disk lookup 0.306 ms (16.0 idx reads)  vs RAM hash 0.0016 ms; peak RAM during queries 107 KiB
+charts written to /home/user/yucatan-engine/results
+
+results written to /home/user/yucatan-engine/results

@@ -1,0 +1,4 @@
+# The engine itself uses ONLY the Python standard library (3.9+).
+# Optional extras:
+matplotlib>=3.7   # benchmark charts
+pytest>=7         # nicer test runner (plain `python -m unittest` also works)

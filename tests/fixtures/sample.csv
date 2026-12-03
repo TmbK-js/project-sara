@@ -1,0 +1,17 @@
+idEstado,estado,idMunicipio,municipio,ciudad,zona,cp,asentamiento,tipo
+31,Yucatán,50,Mérida,Mérida,Urbano,97000,"Merida Centro",Colonia
+31,Yucatán,50,Mérida,Mérida,Urbano,97000,"La Quinta",Fraccionamiento
+31,Yucatán,50,Mérida,Mérida,Urbano,97070,"García Ginerés",Colonia
+31,Yucatán,50,Mérida,Mérida,Urbano,97119,"Montecristo",Colonia
+31,Yucatán,50,Mérida,Mérida,Urbano,97203,"Mérida",Colonia
+31,Yucatán,59,Progreso,Progreso,Urbano,97320,"Progreso de Castro Centro",Colonia
+31,Yucatán,41,Kanasín,Kanasín,Urbano,97370,"Kanasín Centro",Colonia
+31,Yucatán,41,Kanasín,Kanasín,Urbano,97300,"San José Tecoh",Colonia
+23,Quintana Roo,5,Benito Juárez,Cancún,Urbano,77500,"Cancún Centro",Colonia
+23,Quintana Roo,5,Benito Juárez,Cancún,Urbano,77500,"Supermanzana 1",Supermanzana
+23,Quintana Roo,4,Othón P. Blanco,Chetumal,Urbano,77000,"Chetumal Centro",Colonia
+23,Quintana Roo,4,Othón P. Blanco,Chetumal,Urbano,77500,"Rancho Viejo",Ranchería
+9,Ciudad de México,15,Cuauhtémoc,Ciudad de México,Urbano,6000,"Centro (Área 1)",Colonia
+9,Ciudad de México,15,Cuauhtémoc,Ciudad de México,Urbano,6700,"Roma Norte",Colonia
+9,Ciudad de México,3,Coyoacán,Ciudad de México,Urbano,4000,"Coyoacán Centro",Colonia
+31,Yucatán,50,Mérida,Mérida,Urbano,97000,"Merida Centro",Colonia

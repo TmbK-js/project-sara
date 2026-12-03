@@ -1,0 +1,390 @@
+{
+  "dataset": "sepomex_abril-2016.csv",
+  "rows": 144581,
+  "load_report": {
+    "rows_read": 145908,
+    "loaded": 144581,
+    "bad_cp": 0,
+    "padded_cp": 1309,
+    "missing_fields": 0,
+    "duplicates": 1327,
+    "malformed": 0
+  },
+  "python": "3.13.18",
+  "sizes": [
+    {
+      "n": 1000,
+      "build_s": {
+        "hash": 0.005627865000064958,
+        "avl": 0.005235634000086975,
+        "trie": 0.016884286000049542,
+        "aggregates": 0.01033703100006278,
+        "graph": 0.03251867599999514,
+        "bst_shuffled": 0.001556757999992442
+      },
+      "memory_bytes": {
+        "hash": 155564,
+        "avl": 191720,
+        "trie": 793064,
+        "graph": 856186
+      },
+      "structure": {
+        "distinct_cps": 952,
+        "hash": {
+          "size": 952,
+          "capacity": 2048,
+          "load_factor": 0.465,
+          "avg_probes": 1.73,
+          "max_probe": 12,
+          "resizes": 7
+        },
+        "avl_height": 11,
+        "avl_rotations": 984,
+        "bst_shuffled_height": 19,
+        "trie_words": 917,
+        "trie_nodes": 9434,
+        "graph_nodes": 547,
+        "graph_edges": 632
+      },
+      "queries_s": {
+        "exact": {
+          "brute": 3.5814284999560186e-05,
+          "index": 1.1953857499804598e-06,
+          "stdlib_dict": 2.360524999289737e-08
+        },
+        "range": {
+          "brute": 4.103010000259625e-05,
+          "index": 5.7427000001553095e-06,
+          "bst_shuffled": 6.2713944449418095e-06,
+          "stdlib_bisect": 1.7219249997424414e-07,
+          "avg_results": 5.683333333333334
+        },
+        "autocomplete": {
+          "brute": 0.0012340149999999993,
+          "index": 3.842868333379101e-05
+        },
+        "fuzzy_d2": {
+          "brute": 0.01628715960000591,
+          "index": 0.0022160575000043535
+        },
+        "topk_cp": {
+          "brute": 0.014823934499986535,
+          "sort_then_slice": 0.0015831483333386132,
+          "index": 0.00042089966666480905
+        }
+      },
+      "sort_s": {
+        "merge": 0.004085204000034537,
+        "heap": 0.004533976999937295,
+        "insertion": 0.026559704999954192,
+        "stdlib_sorted": 0.0025577930000508786
+      }
+    },
+    {
+      "n": 10000,
+      "build_s": {
+        "hash": 0.04877095200004078,
+        "avl": 0.055261523999888595,
+        "trie": 0.1312801029999946,
+        "aggregates": 0.060717451999948935,
+        "graph": 0.15840009400005783,
+        "bst_shuffled": 0.02096170599998004
+      },
+      "memory_bytes": {
+        "hash": 1181576,
+        "avl": 1427848,
+        "trie": 5824268,
+        "graph": 2515551
+      },
+      "structure": {
+        "distinct_cps": 7054,
+        "hash": {
+          "size": 7054,
+          "capacity": 16384,
+          "load_factor": 0.431,
+          "avg_probes": 1.77,
+          "max_probe": 13,
+          "resizes": 10
+        },
+        "avl_height": 15,
+        "avl_rotations": 8286,
+        "bst_shuffled_height": 30,
+        "trie_words": 7621,
+        "trie_nodes": 67124,
+        "graph_nodes": 1593,
+        "graph_edges": 3128
+      },
+      "queries_s": {
+        "exact": {
+          "brute": 0.0009990199300000313,
+          "index": 1.429285249997747e-06,
+          "stdlib_dict": 4.4582499981515864e-08
+        },
+        "range": {
+          "brute": 0.000997367633332639,
+          "index": 2.6657766666933944e-05,
+          "bst_shuffled": 2.8297466666218598e-05,
+          "stdlib_bisect": 2.813716666120551e-07,
+          "avg_results": 50.1
+        },
+        "autocomplete": {
+          "brute": 0.01562177437500054,
+          "index": 5.701824999941133e-05
+        },
+        "fuzzy_d2": {
+          "brute": 0.11743913899999825,
+          "index": 0.004024544499998228
+        },
+        "topk_cp": {
+          "brute": 0.11162458400002606,
+          "sort_then_slice": 0.017866920666657887,
+          "index": 0.0038337093333590624
+        }
+      },
+      "sort_s": {
+        "merge": 0.05421081500003311,
+        "heap": 0.05969594500004405,
+        "insertion": 3.917112596999914,
+        "stdlib_sorted": 0.028411296000058428
+      }
+    },
+    {
+      "n": 50000,
+      "build_s": {
+        "hash": 0.2166223550000268,
+        "avl": 0.22595107000006465,
+        "trie": 0.6738612600000806,
+        "aggregates": 0.3583103570000503,
+        "graph": 0.5772402320000083,
+        "bst_shuffled": 0.42835482400005276
+      },
+      "memory_bytes": {
+        "hash": 4334488,
+        "avl": 4241480,
+        "trie": 22549165,
+        "graph": 4294122
+      },
+      "structure": {
+        "distinct_cps": 19972,
+        "hash": {
+          "size": 19972,
+          "capacity": 65536,
+          "load_factor": 0.305,
+          "avg_probes": 1.899,
+          "max_probe": 18,
+          "resizes": 12
+        },
+        "avl_height": 16,
+        "avl_rotations": 24583,
+        "bst_shuffled_height": 34,
+        "trie_words": 31146,
+        "trie_nodes": 255387,
+        "graph_nodes": 2184,
+        "graph_edges": 6757
+      },
+      "queries_s": {
+        "exact": {
+          "brute": 0.004197655183332927,
+          "index": 2.444678000017575e-06,
+          "stdlib_dict": 8.12577499971212e-08
+        },
+        "range": {
+          "brute": 0.0026922918000006272,
+          "index": 7.784292777791456e-05,
+          "bst_shuffled": 8.890841666647652e-05,
+          "stdlib_bisect": 3.508400000858577e-07,
+          "avg_results": 198.06666666666666
+        },
+        "autocomplete": {
+          "brute": 0.062393620500006367,
+          "index": 5.8598283333329465e-05
+        },
+        "fuzzy_d2": {
+          "brute": 0.3812796167999977,
+          "index": 0.006958325499999774
+        },
+        "topk_cp": {
+          "brute": 0.4139863180000134,
+          "sort_then_slice": 0.05651573766666237,
+          "index": 0.010561611666692746
+        }
+      },
+      "sort_s": {
+        "merge": 0.2518989479999618,
+        "heap": 0.30695142599995506,
+        "stdlib_sorted": 0.11697269100000085
+      }
+    },
+    {
+      "n": 144581,
+      "build_s": {
+        "hash": 0.3021367910000663,
+        "avl": 0.7070537519999789,
+        "trie": 2.6295864219999885,
+        "aggregates": 0.8047091560000581,
+        "graph": 1.3856930360000206,
+        "bst_shuffled": 0.33774292700002206
+      },
+      "memory_bytes": {
+        "hash": 6296780,
+        "avl": 7586424,
+        "trie": 55090276,
+        "graph": 6590880
+      },
+      "structure": {
+        "distinct_cps": 32467,
+        "hash": {
+          "size": 32467,
+          "capacity": 65536,
+          "load_factor": 0.495,
+          "avg_probes": 1.798,
+          "max_probe": 15,
+          "resizes": 12
+        },
+        "avl_height": 17,
+        "avl_rotations": 40546,
+        "bst_shuffled_height": 34,
+        "trie_words": 78498,
+        "trie_nodes": 616629,
+        "graph_nodes": 2457,
+        "graph_edges": 10373
+      },
+      "queries_s": {
+        "exact": {
+          "brute": 0.005932732200000146,
+          "index": 1.5625182500116353e-06,
+          "stdlib_dict": 5.9389999989889475e-08
+        },
+        "range": {
+          "brute": 0.007254970633330989,
+          "index": 0.00018340620000003582,
+          "bst_shuffled": 0.00023894571111150576,
+          "stdlib_bisect": 4.927750000168392e-07,
+          "avg_results": 694.4
+        },
+        "autocomplete": {
+          "brute": 0.18533546910000495,
+          "index": 0.00010407811666652833
+        },
+        "fuzzy_d2": {
+          "brute": 1.0566567108000071,
+          "index": 0.015345278400002372
+        },
+        "topk_cp": {
+          "brute": 1.3110849454999993,
+          "sort_then_slice": 0.09443574066669196,
+          "index": 0.01818090666669529
+        }
+      },
+      "sort_s": {
+        "merge": 0.8505015460000322,
+        "heap": 1.0940585270000156,
+        "stdlib_sorted": 0.3316390520000141
+      }
+    }
+  ],
+  "bst_vs_avl": {
+    "sorted": [
+      {
+        "n": 500,
+        "BST_build_s": 0.005033986000057666,
+        "BST_height": 500,
+        "BST_lookup_s": 5.4305919999933395e-05,
+        "AVLTree_build_s": 0.0018251190000455608,
+        "AVLTree_height": 9,
+        "AVLTree_lookup_s": 3.06817199998477e-06
+      },
+      {
+        "n": 1000,
+        "BST_build_s": 0.019362999999998465,
+        "BST_height": 1000,
+        "BST_lookup_s": 0.00011161514499974601,
+        "AVLTree_build_s": 0.00399312500007909,
+        "AVLTree_height": 10,
+        "AVLTree_lookup_s": 2.9095449997385e-06
+      },
+      {
+        "n": 2000,
+        "BST_build_s": 0.07603665900001033,
+        "BST_height": 2000,
+        "BST_lookup_s": 0.00021828748500013262,
+        "AVLTree_build_s": 0.011711630000036166,
+        "AVLTree_height": 11,
+        "AVLTree_lookup_s": 5.393385000047601e-06
+      },
+      {
+        "n": 4000,
+        "BST_build_s": 0.2896308350000254,
+        "BST_height": 4000,
+        "BST_lookup_s": 0.00038479629499988733,
+        "AVLTree_build_s": 0.016450463999944986,
+        "AVLTree_height": 12,
+        "AVLTree_lookup_s": 3.7296649998097565e-06
+      },
+      {
+        "n": 8000,
+        "BST_build_s": 1.1819306139999526,
+        "BST_height": 8000,
+        "BST_lookup_s": 0.0010004566750001231,
+        "AVLTree_build_s": 0.05125590500006183,
+        "AVLTree_height": 13,
+        "AVLTree_lookup_s": 5.549800000039795e-06
+      }
+    ],
+    "file_order": {
+      "BST": {
+        "build_s": 8.647763123999994,
+        "height": 2657
+      },
+      "AVLTree": {
+        "build_s": 0.5737630270000409,
+        "height": 17
+      }
+    }
+  },
+  "lru": {
+    "queries": 20000,
+    "distinct": 3000,
+    "rows": [
+      {
+        "capacity": 16,
+        "hit_rate": 0.3574,
+        "total_s": 2.313949890999993,
+        "no_cache_s": 3.0658570509999663
+      },
+      {
+        "capacity": 64,
+        "hit_rate": 0.57775,
+        "total_s": 1.3345123719999492,
+        "no_cache_s": 3.0658570509999663
+      },
+      {
+        "capacity": 256,
+        "hit_rate": 0.7658,
+        "total_s": 0.6863811650000571,
+        "no_cache_s": 3.0658570509999663
+      },
+      {
+        "capacity": 1024,
+        "hit_rate": 0.9053,
+        "total_s": 0.3158930289999944,
+        "no_cache_s": 3.0658570509999663
+      },
+      {
+        "capacity": 4096,
+        "hit_rate": 0.9225,
+        "total_s": 0.2757337360000065,
+        "no_cache_s": 3.0658570509999663
+      }
+    ]
+  },
+  "disk": {
+    "build_s": 0.5656251120000206,
+    "disk_lookup_s": 0.00030619514000022717,
+    "ram_lookup_s": 1.6014944999938052e-06,
+    "idx_reads_per_query": 15.98,
+    "query_peak_bytes": 110017,
+    "dat_bytes": 10395180,
+    "idx_bytes": 616873
+  }
+}
