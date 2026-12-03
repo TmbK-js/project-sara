@@ -1,37 +1,42 @@
-"""Module C – municipality graph.
+"""Módulo C — grafo de municipios.
 
-Nodes: municipalities (key = state|municipality, ~2 400 nodes).
+Nodo = municipio, con el estado en la clave (`estado|municipio`, unos
+2 400 nodos), porque el nombre se repite: hay 7 Benito Juárez.
 
-Edge definition – "share a postal district":
-    Mexican postal codes are hierarchical: the first 2 digits are the state
-    zone and the first 3 digits are a *postal district* that Correos de México
-    assigns to one contiguous delivery area.  If two municipalities both own
-    codes in the same 3-digit district, the same distribution route serves
-    them, so they are geographically/logistically adjacent.  This is
-    derivable from the catalog alone (no coordinates needed) and it even
-    links municipalities across state borders when a district crosses one.
+Arista. Un distrito postal de 3 dígitos es el prefijo del código que
+Correos de México asigna a una zona de reparto contigua (los 2 primeros
+dígitos son la zona del estado). Si dos municipios tienen códigos en ese
+mismo distrito, la misma ruta de reparto los atiende, así que son vecinos
+en la red postal. Eso es una arista razonable sin coordenadas: sale solo
+del catálogo, y hasta cruza un estado cuando el distrito lo cruza.
 
-Edge weight – "postal distance":
-    w(a,b) = 1 + |median_cp(a) - median_cp(b)|
-    Within a district, codes are handed out along the delivery route, so the
-    numeric gap between two municipalities' typical codes approximates how far
-    apart they are on that route.  The +1 makes every hop cost something
-    (Dijkstra needs non-negative weights; we never produce negatives).
+Peso. No es km, es distancia postal, y el +1 hace que cada hop cueste
+algo: w(a, b) = 1 + |mediana_cp(a) - mediana_cp(b)|. Dentro de un
+distrito los códigos se van asignando a lo largo de la ruta, así que la
+brecha entre las medianas aproxima qué tan separados van en esa ruta.
+Nunca es negativo, y Dijkstra lo necesita así: con un peso negativo la
+primera vez que un nodo sale del heap ya no sería su distancia definitiva.
 
-Trunk edges – the postal network is hierarchical, and district-sharing alone
-leaves isolated islands (a municipality that owns a whole district).  We add
-two levels of "trunk" edges that mirror how mail actually moves:
-    * regional: the hub of district d  <->  hub of the next district number
-      in the same state (consecutive districts = neighbouring delivery areas);
-    * national: hub municipality of state A <-> hub of state B for every pair
-      of states that share a land border (32-state table below).
-    A hub is the municipality with the most distinct postal codes in that
-    district/state
-    (in practice the capital or main city: Mérida, Benito Juárez/Cancún, ...).
-With trunk edges the graph is connected, so routes like Mérida -> Cancún exist.
+Troncales. Sin ellas, 524 islas; con ellas, 1 componente. No memorizo la
+tabla de fronteras: el hub de cada distrito se une al hub del distrito
+siguiente en el mismo estado, y el hub de cada estado se une a los hubs
+de los estados con frontera terrestre. Un hub es el municipio con más
+códigos distintos (en la práctica la ciudad principal: Mérida, Benito
+Juárez/Cancún). En el fixture de 7 nodos quedan 2 componentes, no 1:
+CDMX no tiene frontera troncal con Yucatán ni con Quintana Roo. No es un bug.
 
-BFS (our Queue)  -> everything reachable within N hops, unweighted.
-Dijkstra (our BinaryHeap with lazy deletion) -> cheapest route by postal distance.
+BFS = hops, sin peso, con Queue. Dijkstra = costo acumulado, con heap,
+con `prev` para reconstruir el camino.
+
+Desde los apuntes. `clase_grafos.py` guardaba la adyacencia en un dict y
+recorría con `collections.deque`. `g_dijkstra.py` usaba `heapq`, un dict
+de distancias y un dict de previos. Aquí el algoritmo no cambió: cambió
+la estructura que lo sostiene (HashTable, DynamicArray, Queue y
+BinaryHeap, todas propias). El lazy deletion es el mismo truco del
+apunte: saltar la entrada vieja del heap. Allá es
+`if dist_actual > distancias[nodo]: continue`. Aquí, como el peso nunca
+es negativo, la primera extracción asienta el nodo (`done`) y cualquier
+entrada posterior es esa entrada vieja.
 """
 from .dynamic_array import DynamicArray
 from .hash_table import HashTable
@@ -129,43 +134,58 @@ class Graph:
 
     # ------------------------------------------------------------- algorithms
     def bfs(self, source, max_hops):
-        """Return DynamicArray[(node, hops)] for every node within max_hops."""
-        dist = HashTable()
+        """DynamicArray[(nodo, hops)] con todo lo alcanzable en a lo más max_hops.
+
+        BFS = hops, sin peso, con Queue. Es el mismo recorrido que
+        `Grafo.bfs` en clase_grafos.py: visitados + cola. Allá `visited`
+        era un set y la cola un deque; aquí `dist` (HashTable) hace de
+        visitados y además guarda el hop, y la cola es nuestra Queue.
+        El peso de la arista no se suma: se descarta con `_`.
+        """
+        dist = HashTable()          # visitados + hops; en el apunte era un set
         dist.put(source, 0)
         order = DynamicArray()
         order.append((source, 0))
-        q = Queue()
+        q = Queue()                 # en clase_grafos.py: deque([start])
         q.enqueue(source)
         while not q.is_empty():
-            u = q.dequeue()
+            u = q.dequeue()         # en el apunte: queue.popleft()
             d = dist.get(u)
-            if d == max_hops:
+            if d == max_hops:       # el apunte no cortaba; aquí el límite es N hops
                 continue
             for v, _ in self.adj[u]:
-                if v not in dist:
+                if v not in dist:   # en el apunte: if v not in visited
                     dist.put(v, d + 1)
                     order.append((v, d + 1))
                     q.enqueue(v)
         return order
 
     def dijkstra(self, source, target=None):
-        """Single-source shortest paths.  Stops early once `target` is settled.
-        Returns (dist table, prev table)."""
-        dist = HashTable()
-        prev = HashTable()
+        """Camino más barato desde source. Para en cuanto `target` queda asentado.
+        Regresa (tabla de distancias, tabla prev).
+
+        Dijkstra = costo acumulado, con BinaryHeap, con `prev` para
+        reconstruir el camino. Es `dijkstra` de g_dijkstra.py: misma
+        relajación `nueva = dist_actual + peso`. Allá el heap era heapq
+        y las tablas eran dict; aquí son BinaryHeap y HashTable.
+        """
+        dist = HashTable()          # en el apunte: distancias[nodo] = inf
+        prev = HashTable()          # en el apunte: previos[nodo] = None
         done = HashTable()
         dist.put(source, 0)
-        heap = BinaryHeap()
+        heap = BinaryHeap()         # en el apunte: cola = [(0, inicio)] con heapq
         heap.push(source, priority=0)
         while not heap.is_empty():
             d, u = heap.pop_with_priority()
             if u in done:
-                continue                    # stale entry (lazy deletion)
+                # Entrada vieja. En g_dijkstra.py: if dist_actual > distancias[nodo].
+                # Con pesos >= 0 la primera extracción ya es la definitiva.
+                continue
             done.put(u, True)
             if u == target:
-                break
+                break               # el apunte no cortaba; aquí el destino ya está asentado
             for v, w in self.adj[u]:
-                nd = d + w
+                nd = d + w          # en el apunte: nueva = dist_actual + peso
                 cur = dist.get(v)
                 if cur is None or nd < cur:
                     dist.put(v, nd)
@@ -174,7 +194,12 @@ class Graph:
         return dist, prev
 
     def shortest_path(self, source, target):
-        """Return (total_weight, DynamicArray[path ids]) or (None, empty)."""
+        """(peso total, DynamicArray de ids) o (None, vacío).
+
+        Es `reconstruir_camino` de g_dijkstra.py: caminar `prev` desde el
+        destino hasta el origen y voltear. Allá era una lista y `.reverse()`;
+        aquí es un DynamicArray, así que se copia de atrás hacia adelante.
+        """
         dist, prev = self.dijkstra(source, target)
         if target not in dist:
             return None, DynamicArray()
@@ -189,7 +214,11 @@ class Graph:
         return dist.get(target), path
 
     def components(self):
-        """Number of connected components (BFS from every unvisited node)."""
+        """Cuántas componentes conexas hay.
+
+        El mismo BFS de clase_grafos.py, lanzado desde cada nodo que aún
+        no se visitó. Cada arranque nuevo es una isla.
+        """
         seen = HashTable()
         count = 0
         for s in range(len(self)):
@@ -209,6 +238,17 @@ class Graph:
 
 
 def build_municipality_graph(records):
+    """Arma el grafo. No redefine la arista ni el peso.
+
+    1. Arista local: dos municipios en el mismo distrito de 3 dígitos.
+    2. Troncal regional: hub del distrito con el hub del distrito siguiente,
+       si ambos hubs caen en el mismo estado.
+    3. Troncal nacional: hub del estado con el hub de cada estado fronterizo.
+
+    En los tres casos el peso es distancia postal, no km:
+    1 + |mediana_cp(a) - mediana_cp(b)|. La mediana se ordena con
+    merge_sort (Módulo B), no con sorted().
+    """
     g = Graph()
     codes = HashTable()          # node id -> DynamicArray of cp_int (for the median)
     districts = HashTable()      # 3-digit district -> DynamicArray of node ids (unique)
@@ -244,6 +284,7 @@ def build_municipality_graph(records):
         if pk in linked:
             return False
         linked.put(pk, True)
+        # Distancia postal, no km. El +1 hace que cada hop cueste algo.
         g.add_edge(a, b, 1 + abs(median[a] - median[b]))
         return True
 
