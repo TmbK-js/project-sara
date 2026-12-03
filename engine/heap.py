@@ -99,8 +99,16 @@ class BinaryHeap:
 def top_k(items, k, score):
     """The k items with the HIGHEST score, best first.  O(n log k) time, O(k) memory.
 
-    Keep a min-heap of the best k seen so far; its root is the weakest of the
-    champions.  A new item only enters if it beats that root.
+    Mental picture: a min-heap of size k, whose root is the WEAKEST of the
+    champions. A new item only enters if it beats the root.
+    Example, k=3: heap holds scores 50, 40, 30 (root = 30).
+      * new item 45 > 30 -> it replaces the root; heap is now 50, 45, 40 (root = 40).
+      * new item 20 <= 40 -> discarded with a single comparison.
+
+    Why O(n log k) and not O(n log n): each of the n items costs one O(1)
+    comparison against the root, and only the ones that win pay an O(log k)
+    sift-down, since the heap never grows beyond k. Sorting everything first
+    would cost O(n log n) time and O(n) memory.
     """
     if k <= 0:
         return DynamicArray()

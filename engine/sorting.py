@@ -6,10 +6,33 @@
 | merge_sort      | divide & conquer  | O(n log n)    | O(n)        | yes    |
 | heap_sort       | heap-based        | O(n log n)    | O(1)        | no     |
 
-Multi-key sorting: pass ``key=multi_key("municipality", "settlement")`` which
-builds a tuple of normalised fields, so ties on the first key are broken by the
-second, etc.  Because merge sort is stable you can ALSO do it in passes:
-sort by the secondary key first, then by the primary (LSD-style).
+Stability (one line each)
+-------------------------
+* insertion_sort is stable: it only shifts an element while the one on its left
+  is STRICTLY greater, so equal keys never jump over each other.
+* merge_sort is stable: when merging it takes from the right half only if its key
+  is strictly smaller (`<`), so on a tie the left element (the earlier one) goes out first.
+* heap_sort is NOT stable: swapping the root with the last element moves an equal
+  key from the front of the array to the back, jumping over other equal keys, so
+  their original order is lost.
+
+Multi-key sorting
+-----------------
+Pass ``key=multi_key("municipality", "settlement")``. Example: take
+A = (municipality "Mérida", settlement "Itzimná") and
+B = (municipality "Mérida", settlement "Centro").
+Their keys are ("merida", "itzimna") and ("merida", "centro"). The first
+components tie, so tuple comparison moves to the second one and
+"centro" < "itzimna": B goes before A. A record from "Conkal" goes before both,
+because "conkal" < "merida" already decides it on the first component.
+Because merge sort is stable you can ALSO do it in passes: sort by the secondary
+key first, then by the primary (LSD-style).
+
+Speed note
+----------
+Python's built-in sort is faster than these (0.33 s vs 0.85 s for merge on
+144,581 rows). It is the same family of algorithm (Timsort); the difference is
+that it runs in C and these run in the interpreter.
 """
 from .dynamic_array import DynamicArray, new_block
 from .text import normalize
@@ -49,6 +72,12 @@ def _decorate(arr, key):
 
 # --------------------------------------------------------------------- insertion
 def insertion_sort(arr, key=_identity, counter=None):
+    """Quadratic baseline, O(n^2) time, O(1) extra space, stable.
+
+    Deliberately NOT run on 50,000 rows or the full catalog: time grows with n^2.
+    The report measures 3.9 s on 10,000 rows, so 5x the rows is ~25x the time
+    (~98 s at 50,000) and the full 144,581 rows would take ~14 min.
+    """
     n = len(arr)
     keys = _decorate(arr, key)
     data = arr._data
